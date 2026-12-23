@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://src/player/PlayerController.gd" id="1_player"]
+[ext_resource type="Resource" path="res://src/player/default_movement.tres" id="2_config"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hitbox"]
+size = Vector2(14, 24)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+floor_snap_length = 2.0
+safe_margin = 0.08
+script = ExtResource("1_player")
+config = ExtResource("2_config")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_hitbox")
+
+[node name="Afterimages" type="Node2D" parent="."]
+z_index = -1
+
+[node name="Visual" type="Node2D" parent="."]
